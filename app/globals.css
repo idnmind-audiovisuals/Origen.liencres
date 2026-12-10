@@ -1268,9 +1268,6 @@ button {
   position: fixed;
   z-index: 0;
   inset: 0;
-  background:
-    linear-gradient(rgb(242 239 232 / 0.9), rgb(242 239 232 / 0.9)),
-    url("/costa-quebrada-porcelain.jpg") center / cover;
   pointer-events: none;
 }
 
@@ -8223,7 +8220,8 @@ body:has(.women-circle-page) .site-section-menu > button {
   text-transform: none;
 }
 
-/* Spanish discovery page — shares the open, editorial language of Esencia. */
+/* Share the unfiltered porcelain texture between the home and Esencia. */
+.origen-home-texture,
 .retreat-public-page--esencia {
   background: #f2efe8 url("/costa-quebrada-porcelain.jpg") center / cover fixed;
 }
