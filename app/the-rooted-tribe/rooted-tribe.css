@@ -8,9 +8,6 @@
   overflow: auto;
   overscroll-behavior-y: contain;
   color: var(--rooted-ink);
-  background:
-    linear-gradient(rgb(241 239 223 / 0.86), rgb(241 239 223 / 0.94)),
-    url("/costa-quebrada-porcelain.jpg") center / cover fixed;
 }
 
 .rooted-wrap {

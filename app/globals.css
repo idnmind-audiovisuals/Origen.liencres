@@ -8220,8 +8220,9 @@ body:has(.women-circle-page) .site-section-menu > button {
   text-transform: none;
 }
 
-/* Share the unfiltered porcelain texture between the home and Esencia. */
+/* Share the same unfiltered porcelain texture across these pages. */
 .origen-home-texture,
+.rooted-residency,
 .retreat-public-page--esencia {
   background: #f2efe8 url("/costa-quebrada-porcelain.jpg") center / cover fixed;
 }
