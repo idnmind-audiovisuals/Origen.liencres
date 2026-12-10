@@ -169,5 +169,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.76,
     },
+    {
+      url: `${SITE_URL}/the-rooted-tribe`,
+      lastModified: new Date("2026-12-10T00:00:00+01:00"),
+    },
   ];
 }

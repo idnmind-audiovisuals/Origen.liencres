@@ -120,6 +120,17 @@ export function ResidenciesHub({ language }: { language: Language }) {
 
       {language === "es" ? <VenueShowcase /> : null}
 
+      <section className="retreat-public-intro" aria-labelledby="rooted-residency-listing">
+        <div>
+          <p className="retreat-public-eyebrow">{language === "es" ? "Una residencia en Origen" : "A residency at Origen"}</p>
+          <h2 id="rooted-residency-listing">The Rooted Tribe</h2>
+        </div>
+        <div className="retreat-public-prose">
+          <p>{language === "es" ? "12–19 de abril de 2027 · Una semana para compartir, bailar y crear juntos en Liencres." : "12–19 April 2027 · A week for coming together, dancing and creating in Liencres."}</p>
+          <p><Link href="/the-rooted-tribe" hrefLang="en">{language === "es" ? "Descubre la residencia (en inglés)" : "Explore the residency"}</Link></p>
+        </div>
+      </section>
+
       <section className="organizer-program" aria-labelledby="residency-formats-title">
         <div className="scroll-reveal">
           <p className="retreat-public-eyebrow">{copy.formatsEyebrow}</p>
