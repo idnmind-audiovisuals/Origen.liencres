@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LoopingVideo } from "../components/LoopingVideo";
 import { ORIGEN_HEADER_WORDMARK_BLACK_ASSET } from "../lib/brand";
 import { ORIGEN_MAPS_URL, PUBLIC_SITE_URL } from "../lib/public-retreat-content";
 import "./rooted-tribe.css";
@@ -9,6 +10,10 @@ const pageUrl = `${PUBLIC_SITE_URL}/the-rooted-tribe`;
 const title = "The Rooted Tribe Residency in Cantabria | 12–19 April 2027";
 const description = "A week at Origen Liencres for coming together and feeling at home with like-minded people. 12–19 April 2027 · €80 per night, food included.";
 const houseImage = "/origen-rebros-house-exterior.avif";
+const origenVideo = "/origen-home-video.mp4";
+const coastPhoto = "/rooted-tribe-los-urros-liencres.jpg";
+const coastPhotoSource = "https://commons.wikimedia.org/wiki/File:Los_Urros_de_Liencres.jpg";
+const coastPhotoLicense = "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en";
 
 export const metadata: Metadata = {
   title,
@@ -75,10 +80,11 @@ export default function RootedTribeResidencyPage() {
           </dl>
           <a className="rooted-button" href={tribeUrl}>Visit The Rooted Tribe</a>
         </div>
-        <figure className="rooted-hero-image">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={houseImage} alt="The warmly lit house and garden at Origen Liencres" width={1440} height={1080} fetchPriority="high" />
-          <figcaption>The house at Origen · Liencres</figcaption>
+        <figure className="rooted-hero-video">
+          <LoopingVideo aria-label="A glimpse of Origen Liencres" src={origenVideo} poster="/origen-home-video-poster.jpg" width={720} height={1280}>
+            <a href={origenVideo}>Open the Origen video</a>
+          </LoopingVideo>
+          <figcaption>A glimpse of Origen · Liencres</figcaption>
         </figure>
       </section>
 
@@ -97,7 +103,11 @@ export default function RootedTribeResidencyPage() {
       <section className="rooted-outings rooted-wrap" aria-labelledby="rooted-outings-title">
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/experience-coast.webp" alt="The Cantabrian coastline near Origen Liencres" width={1536} height={1024} loading="lazy" decoding="async" />
+          <img src={coastPhoto} alt="Los Urros de Liencres, rocky islets off the cliffs of Costa Quebrada" width={1280} height={891} loading="lazy" decoding="async" />
+          <figcaption>
+            Los Urros de Liencres · Costa Quebrada
+            <small>Photo: <a href={coastPhotoSource}>Quenoteam</a> · <a href={coastPhotoLicense}>CC BY-SA 3.0 ES</a> · resized</small>
+          </figcaption>
         </figure>
         <div>
           <p className="rooted-kicker">Optional</p>
