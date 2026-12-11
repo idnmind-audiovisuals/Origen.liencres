@@ -62,8 +62,8 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
     .ridge-front { fill:#e6edef; }
     .snow-glow { fill:#fff; opacity:.42; }
     .moon { position:absolute; top:16%; right:19%; width:clamp(70px,12vw,142px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff5ea,#e4b7a3 62%,rgba(226,168,145,.08) 72%); box-shadow:0 0 70px rgba(238,182,156,.22); animation:moon-breathe 8s ease-in-out infinite; }
-    .snow { position:absolute; z-index:2; inset:0; pointer-events:none; overflow:hidden; }
-    .flake { position:absolute; top:-14px; width:3px; height:3px; border-radius:50%; background:#fff; opacity:.62; animation:fall linear infinite; }
+    .snow { position:fixed; z-index:6; inset:0; pointer-events:none; overflow:hidden; }
+    .flake { position:absolute; top:-14px; width:3px; height:3px; border-radius:50%; background:#fff; box-shadow:0 0 1px 1px rgba(37,71,91,.38); opacity:.62; animation:fall linear infinite; }
     .flake:nth-child(1){left:8%;animation-duration:12s;animation-delay:-8s}.flake:nth-child(2){left:19%;animation-duration:17s;animation-delay:-2s;width:2px;height:2px}.flake:nth-child(3){left:31%;animation-duration:14s;animation-delay:-11s}.flake:nth-child(4){left:45%;animation-duration:19s;animation-delay:-4s;width:2px;height:2px}.flake:nth-child(5){left:58%;animation-duration:13s;animation-delay:-6s}.flake:nth-child(6){left:69%;animation-duration:18s;animation-delay:-15s;width:2px;height:2px}.flake:nth-child(7){left:83%;animation-duration:15s;animation-delay:-7s}.flake:nth-child(8){left:94%;animation-duration:20s;animation-delay:-12s;width:2px;height:2px}
     .side-note { position:absolute; z-index:4; left:1.5rem; bottom:3.4rem; writing-mode:vertical-rl; transform:rotate(180deg); color:rgba(255,255,255,.72); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; }
     .intro { padding:clamp(5rem,11vw,10rem) 1.5rem; background:var(--paper); text-align:center; }
@@ -143,19 +143,20 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
     }
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .snow { display:none; }
       .has-reveal .fade-up:not(.visible) { opacity:1; transform:none; }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="snow" aria-hidden="true"><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i></div>
   <header class="hero" id="top">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Ski and Tantra home"><span class="brand-mark" aria-hidden="true"></span><span>Ski and Tantra</span></a>
       <div class="nav-links"><a href="#experience">The experience</a><a href="#details">The details</a><a class="nav-cta" href="#details">March 3–7</a></div>
     </nav>
     <div class="moon" aria-hidden="true"></div>
-    <div class="snow" aria-hidden="true"><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i><i class="flake"></i></div>
     <div class="hero-content" id="main" tabindex="-1">
       <p class="eyebrow">A winter gathering · French Alps</p>
       <h1>Ski<br><em>and</em><br>Tantra</h1>
