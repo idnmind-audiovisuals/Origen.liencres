@@ -72,11 +72,10 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
     .intro h2 span { color:#9bb8c2; }
     .intro p:last-child { max-width:570px; margin:1.4rem auto 0; color:var(--muted); font-size:1.05rem; }
     .sensory { position:relative; min-height:610px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; color:#fff; background:#182631; }
-    .sensory-art { position:relative; min-height:610px; overflow:hidden; background:radial-gradient(ellipse at 51% 42%,rgba(227,177,157,.43),transparent 30%),linear-gradient(145deg,#afc7cc,#455b67 42%,#1a2832 78%); }
-    .sensory-art::before { content:""; position:absolute; inset:-10%; background:repeating-radial-gradient(ellipse at 52% 47%,transparent 0 17px,rgba(244,244,235,.16) 18px 19px,transparent 20px 34px); transform:rotate(-18deg) scale(1.2); animation:weave 24s linear infinite; }
-    .sensory-art::after { content:""; position:absolute; inset:0; background:linear-gradient(155deg,transparent 29%,rgba(11,21,30,.08) 45%,rgba(10,18,24,.67) 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"); opacity:.72; mix-blend-mode:screen; }
-    .contour { position:absolute; z-index:1; width:min(75%,460px); left:50%; top:50%; transform:translate(-50%,-50%); opacity:.76; filter:drop-shadow(0 15px 40px rgba(16,25,35,.18)); }
-    .sensory-caption { position:absolute; z-index:2; left:2rem; bottom:2rem; color:rgba(255,255,255,.85); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
+    .sensory-art { position:relative; min-height:610px; margin:0; overflow:hidden; background:#455b67; }
+    .sensory-art img { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:58% top; }
+    .sensory-art::after { content:""; position:absolute; inset:60% 0 0; background:linear-gradient(transparent,rgba(10,18,24,.7)); pointer-events:none; }
+    .sensory-caption { position:absolute; z-index:1; inset:auto 2rem 2rem; color:#fff; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
     .sensory-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(2.5rem,7vw,7.5rem); }
     .sensory-copy .section-label { color:#e7ad98; }
     .sensory-copy h2 { max-width:540px; margin:0; font-family:var(--display); font-size:clamp(2.4rem,5vw,4.5rem); line-height:1.08; letter-spacing:-.07em; font-weight:500; }
@@ -115,7 +114,6 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
     .has-reveal .fade-up:not(.visible) { opacity:0; transform:translateY(22px); }
     @keyframes fall { to { transform:translate3d(35px,110vh,0); } }
     @keyframes moon-breathe { 50% { transform:scale(1.045); box-shadow:0 0 90px rgba(238,182,156,.34); } }
-    @keyframes weave { to { transform:rotate(0deg) scale(1.2) translateX(1.2%); } }
     @media (max-width:760px) {
       .nav { width:calc(100% - 2rem); padding:1.1rem 0; }
       .nav-links { gap:1rem; }
@@ -131,7 +129,7 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
       .moon { top:18%; right:10%; }
       .side-note { display:none; }
       .sensory { grid-template-columns:1fr; }
-      .sensory-art { min-height:420px; }
+      .sensory-art { aspect-ratio:1122 / 1402; min-height:0; }
       .sensory-copy { padding:3.5rem 1.5rem 4rem; }
       .pillars { grid-template-columns:1fr; }
       .pillar { min-height:0; padding:1.5rem; }
@@ -184,14 +182,10 @@ export const skiAndTantraHtml = String.raw`<!doctype html>
     </section>
 
     <section class="sensory" aria-labelledby="sensory-title">
-      <div class="sensory-art" aria-label="Abstract flowing contours inspired by snow and touch" role="img">
-        <svg class="contour" viewBox="0 0 500 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M247 29C143 71 99 157 105 238c7 89 93 93 85 168-4 42-36 66-59 92M276 26c-94 57-129 132-114 211 16 81 94 79 103 153 5 41-11 71-32 99M303 31c-68 57-91 131-74 198 21 81 95 69 121 132 18 42 13 83-6 125M329 42c-51 64-55 125-24 182 38 70 108 57 149 108 33 41 35 93 23 139M354 61c-30 58-19 118 26 164 48 50 113 57 151 94" stroke="rgba(255,255,255,.78)" stroke-width="1.3"/>
-          <path d="M208 47c-72 78-74 149-35 206 42 61 113 47 128 117 9 44-1 88-31 133M236 36c-88 72-107 149-78 216 27 62 105 64 116 125 8 43-12 87-35 128M281 47c-55 73-64 135-34 193 35 67 103 55 131 111 20 40 20 88 8 133" stroke="rgba(255,255,255,.37)" stroke-width=".8"/>
-          <path d="M128 219c80-55 148-55 205 0 57 55 117 59 176 11M117 260c79-36 143-31 190 13 51 49 116 59 194 29M134 303c73-20 129-13 169 20 54 44 115 56 182 37" stroke="rgba(255,235,222,.59)" stroke-width="1"/>
-        </svg>
-        <span class="sensory-caption">A landscape you can feel</span>
-      </div>
+      <figure class="sensory-art" id="a-landscape-you-can-feel">
+        <img src="/ski-and-tantra-landscape.webp" width="1122" height="1402" alt="A sunlit portrait blended with snow-covered mountain slopes" loading="lazy" decoding="async">
+        <figcaption class="sensory-caption">A landscape you can feel</figcaption>
+      </figure>
       <div class="sensory-copy fade-up">
         <p class="section-label">Texture · breath · presence</p>
         <h2 id="sensory-title">Let the senses lead.</h2>
